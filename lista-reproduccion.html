@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SPOTFAKEFY - Playlist</title>
+<link rel="icon" type="image/png" href="Spotify_logo.png" sizes="64x64"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<script>function searchSpotify(e){e.preventDefault();const q=document.getElementById('search-input').value.trim();if(q)window.open('https://open.spotify.com/search/'+encodeURIComponent(q),'_blank')}document.addEventListener('DOMContentLoaded',function(){const rows=document.querySelectorAll('.track-row');rows.forEach((row,index)=>{row.style.opacity='0';row.style.transform='translateX(-20px)';setTimeout(()=>{row.style.transition='all 0.4s ease';row.style.opacity='1';row.style.transform='translateX(0)'},index*100);row.addEventListener('mouseenter',function(){this.style.transform='scale(1.02)';this.style.boxShadow='0 4px 12px rgba(29,185,84,0.3)'});row.addEventListener('mouseleave',function(){if(!this.classList.contains('playing')){this.style.transform='scale(1)';this.style.boxShadow='none'}})});rows.forEach(row=>{row.addEventListener('click',function(e){const ripple=document.createElement('span');ripple.style.position='absolute';ripple.style.borderRadius='50%';ripple.style.background='rgba(29,185,84,0.6)';ripple.style.width=ripple.style.height='100px';ripple.style.left=e.clientX-this.offsetLeft-50+'px';ripple.style.top=e.clientY-this.offsetTop-50+'px';ripple.style.animation='ripple 0.6s ease-out';ripple.style.pointerEvents='none';this.style.position='relative';this.appendChild(ripple);setTimeout(()=>ripple.remove(),600)})})});function playRandom(){const rows=document.querySelectorAll('.track-row');if(rows.length>0){const randomIndex=Math.floor(Math.random()*rows.length);rows[randomIndex].click()}}</script>
+<style>@keyframes ripple{to{transform:scale(4);opacity:0}}.playlist-hero{display:flex;align-items:flex-end;gap:24px;background:linear-gradient(180deg,rgba(29,185,84,0.3) 0%,rgba(0,0,0,0) 100%);padding:40px 20px;border-radius:12px;margin-bottom:24px}.playlist-cover{width:200px;height:200px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.5);transition:transform 0.3s ease}.playlist-cover:hover{transform:scale(1.05)}.playlist-info h2{font-size:2.5rem;font-weight:900;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,0.5)}.playlist-info p{color:#b3b3b3;font-size:0.95rem;margin-bottom:16px}.playlist-info .btn{background:#1db954;color:#fff;border:none;padding:12px 32px;border-radius:24px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s}.playlist-info .btn:hover{background:#1ed760;transform:scale(1.05)}.playlist-info .btn-random{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3);padding:12px 28px;border-radius:24px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-left:12px}.playlist-info .btn-random:hover{border-color:#fff;background:rgba(255,255,255,0.1);transform:scale(1.05)}.playlist-stats{display:flex;gap:24px;margin-bottom:20px;padding:16px;background:rgba(255,255,255,0.03);border-radius:8px}.stat-item{display:flex;flex-direction:column;align-items:center}.stat-value{font-size:1.8rem;font-weight:700;color:#1db954}.stat-label{font-size:0.85rem;color:#b3b3b3;margin-top:4px}.track-row{transition:all 0.3s ease;cursor:pointer;position:relative}.track-row td{padding:16px 12px}.track-badge{display:inline-block;background:#1db954;color:#000;font-size:0.7rem;padding:2px 8px;border-radius:12px;font-weight:700;margin-left:8px}.track-actions{display:flex;gap:16px;justify-content:center;margin-top:20px}.action-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px 20px;border-radius:20px;cursor:pointer;transition:all 0.3s;font-size:0.9rem}.action-btn:hover{background:rgba(255,255,255,0.2);border-color:#1db954;transform:translateY(-2px)}</style>
+<script src="todo.js" defer></script>
+</head>
+<body>
+<div class="app-grid">
+<aside class="barra-lateral">
+<header class="barra-lateral-header"><div class="brand">SPOTFAKETY</div></header>
+<nav class="main-nav"><a href="inicio.html" class="nav-link">Inicio</a><a href="lista-reproduccion.html" class="nav-link active">Tus playlists</a><a href="https://open.spotify.com/search" class="nav-link" target="_blank" rel="noopener noreferrer">Explorar</a><a href="index.html" class="nav-link">Redes Sociales</a></nav>
+</aside>
+<main class="main">
+<header class="topbar"><form class="search" onsubmit="searchSpotify(event)"><input type="search" id="search-input" placeholder="Buscar..."/></form></header>
+<section class="playlist-hero">
+<img src="images/playlist-big.jpg" alt="Playlist grande" class="playlist-cover">
+<div class="playlist-info">
+<p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;">PLAYLIST PÚBLICA</p>
+<h2>Mi Playlist Favorita</h2>
+<p>👤 Por: Usuario • <span style="color:#1db954;font-weight:600;">3 canciones</span> • 9 min 34 seg</p>
+<div style="display:flex;gap:12px;align-items:center;">
+<button class="btn" onclick="document.querySelector('.track-row').click()">▶️ Reproducir</button>
+<button class="btn-random" onclick="playRandom()">🔀 Aleatorio</button>
+</div>
+</div>
+</section>
+<section class="playlist-stats">
+<div class="stat-item"><span class="stat-value">128</span><span class="stat-label">Me gusta</span></div>
+<div class="stat-item"><span class="stat-value">2.4K</span><span class="stat-label">Reproducciones</span></div>
+<div class="stat-item"><span class="stat-value">45</span><span class="stat-label">Seguidores</span></div>
+<div class="stat-item"><span class="stat-value">9:34</span><span class="stat-label">Duración total</span></div>
+</section>
+<section class="track-list">
+<table>
+<thead>
+<tr><th style="width:50px;">#</th><th style="text-align:left;">Título</th><th style="text-align:left;">Artista</th><th style="width:120px;text-align:center;">🕒 Duración</th></tr>
+</thead>
+<tbody>
+<tr class="track-row" data-src="Cirugía - Dillom.mp3" data-img="cirugia.jpg">
+<td style="text-align:center;font-weight:600;">1</td>
+<td><strong>Cirugía</strong><span class="track-badge">POPULAR</span></td>
+<td style="color:#b3b3b3;">Dillom</td>
+<td style="text-align:center;color:#b3b3b3;">3:36</td>
+</tr>
+<tr class="track-row" data-src="Tear In My Heart - Twenty One Pilots.mp3" data-img="Tear in My Heart.jpg">
+<td style="text-align:center;font-weight:600;">2</td>
+<td><strong>Tear in My Heart</strong></td>
+<td style="color:#b3b3b3;">Twenty One Pilots</td>
+<td style="text-align:center;color:#b3b3b3;">3:08</td>
+</tr>
+<tr class="track-row" data-src="01 algún día.mp3" data-img="algundia.jpg">
+<td style="text-align:center;font-weight:600;">3</td>
+<td><strong>Algún día</strong><span class="track-badge" style="background:#3498db;">NUEVA</span></td>
+<td style="color:#b3b3b3;">Ramma</td>
+<td style="text-align:center;color:#b3b3b3;">2:50</td>
+</tr>
+</tbody>
+</table>
+<div class="track-actions">
+<button class="action-btn">❤️ Me gusta</button>
+<button class="action-btn">🔄 Aleatorio</button>
+<button class="action-btn">🔁 Repetir</button>
+<button class="action-btn">📥 Descargar</button>
+<button class="action-btn">🔗 Compartir</button>
+</div>
+</section>
+</main>
+<aside class="barra-derecha" aria-label="Reproduciendo ahora">
+<h3>Reproduciendo ahora</h3>
+<div class="now-playing">
+<img src="captura-de-pantalla-2025-08-28-130945.jpg" alt="Portada" class="now-playing-cover">
+<div class="now-playing-info">
+<h2 class="now-playing-title">Título</h2>
+<p class="now-playing-artist">Artista</p>
+</div>
+</div>
+</aside>
+<footer class="reproductor" role="region" aria-label="Reproductor">
+<div class="reproductor-izquierda"><img src="captura-de-pantalla-2025-08-28-130945.jpg" alt="Mini portada" class="mini-cover"><div class="track-meta"><div class="track-title">Título</div><div class="track-artist">Artista</div></div></div>
+<div class="reproductor-centro"><div class="controls">
+<button class="control prev" aria-label="Anterior">⏮</button>
+<button class="control play" aria-label="Play/Pause">⏯</button>
+<button class="control next" aria-label="Siguiente">⏭</button>
+</div><div class="progress">
+<span class="time current-time">0:00</span>
+<input type="range" min="0" max="100" value="0" step="1" class="progress-bar" aria-label="Progreso">
+<span class="time total-time">0:00</span>
+</div></div>
+<div class="player-right">
+<span class="volume-icon">🔊</span>
+<input type="range" min="0" max="100" value="100" step="1" class="volume-bar" aria-label="Volumen">
+</div>
+</footer>
+<div class="firma-suyai">SUYAI</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

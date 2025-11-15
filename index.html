@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Redes Sociales</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden}
+.video-background{position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;z-index:-1}
+.video-background video{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:0}
+.back-button{position:fixed;top:20px;left:20px;z-index:100;background:rgba(29,185,84,0.9);color:white;border:none;padding:12px 24px;border-radius:25px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:flex;align-items:center;gap:8px;box-shadow:0 4px 15px rgba(29,185,84,0.4)}
+.back-button:hover{background:rgba(29,185,84,1);transform:translateY(-2px);box-shadow:0 6px 20px rgba(29,185,84,0.6)}
+.content{position:relative;z-index:1;color:white;padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.content h1{font-size:3rem;margin:60px 0 20px;text-align:center;text-shadow:2px 2px 8px rgba(0,0,0,0.8);letter-spacing:2px;animation:fadeInDown .8s ease}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.social-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:40px 0;width:100%;max-width:800px}
+.social-item{display:flex;align-items:center;gap:15px;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);padding:15px 25px;border-radius:12px;transition:all .3s ease;text-decoration:none;color:white;border:1px solid transparent;animation:slideIn .5s ease forwards;opacity:0}
+.social-item:nth-child(1){animation-delay:.7s}.social-item:nth-child(2){animation-delay:.8s}.social-item:nth-child(3){animation-delay:.9s}.social-item:nth-child(4){animation-delay:1s}.social-item:nth-child(5){animation-delay:1.1s}.social-item:nth-child(6){animation-delay:1.2s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.social-item:hover{background:rgba(255,255,255,0.25);transform:translateX(10px) scale(1.05);border-color:#1db954;box-shadow:0 8px 25px rgba(29,185,84,0.4)}
+.social-item img{width:40px;height:40px;object-fit:contain}
+.social-item span{font-size:1.2rem;font-weight:500}
+.social-item .verified{margin-left:auto;font-size:1.5rem}
+.contact-section{margin-top:60px;background:rgba(138,43,226,0.3);backdrop-filter:blur(10px);padding:30px;border-radius:15px;max-width:800px;width:100%;border:1px solid rgba(138,43,226,0.5);animation:fadeInUp .8s ease 1.3s both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.contact-section h2{color:#bb86fc;font-size:2rem;margin-bottom:30px;text-shadow:1px 1px 4px rgba(0,0,0,0.8);text-align:center}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;margin-bottom:30px}
+.contact-card{background:rgba(255,255,255,0.1);padding:20px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);transition:all .3s}
+.contact-card:hover{background:rgba(255,255,255,0.15);transform:translateY(-5px)}
+.contact-section h3{font-size:1.1rem;margin-bottom:10px;color:#1db954;display:flex;align-items:center;gap:10px}
+.contact-section li{list-style:none;font-size:1.1rem;padding:5px 0;color:#e0e0e0}
+.hours-section{background:rgba(0,0,0,0.3);padding:20px;border-radius:10px;margin-top:20px}
+.hours-section h3{text-align:center;margin-bottom:15px}
+.hours-list{display:flex;flex-direction:column;gap:8px}
+.hour-item{display:flex;justify-content:space-between;padding:8px 15px;background:rgba(255,255,255,0.05);border-radius:6px}
+.footer{margin-top:60px;text-align:center;padding:20px;color:#aaa;font-size:.9rem}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.particle{position:absolute;width:4px;height:4px;background:#1db954;border-radius:50%;animation:float 6s infinite;opacity:0.6}
+@keyframes float{0%,100%{transform:translateY(0) translateX(0)}25%{transform:translateY(-100px) translateX(50px)}50%{transform:translateY(-200px) translateX(-30px)}75%{transform:translateY(-100px) translateX(70px)}}
+@media(max-width:768px){.content h1{font-size:2rem}.social-links{grid-template-columns:1fr}.social-item span{font-size:1rem}.contact-section h2{font-size:1.5rem}.contact-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="inicio.html" class="back-button">← Volver a Inicio</a>
+<div class="particles" id="particles"></div>
+<div class="video-background"><video autoplay loop muted playsinline><source src="14480587_1920_1080_24fps.mp4" type="video/mp4"></video></div>
+<div class="overlay"></div>
+<div class="content">
+<h1>REDES SOCIALES</h1>
+<div class="social-links">
+<a href="https://www.instagram.com/ssjbru" class="social-item" target="_blank"><img src="Instagram_logo_2022.svg.png" alt="Instagram"><span>Instagram</span><span class="verified">✔️</span></a>
+<a href="https://www.facebook.com/" class="social-item" target="_blank"><img src="Facebook-logo.png" alt="Facebook"><span>Facebook</span><span class="verified">✔️</span></a>
+<a href="https://www.x.com/sk7brussj" class="social-item" target="_blank"><img src="Logo_of_Twitter.svg.png" alt="Twitter"><span>Twitter / X</span><span class="verified">✔️</span></a>
+<a href="https://ar.linkedin.com/" class="social-item" target="_blank"><img src="linkedin-logo-linkedin-icon-transparent-free-png.webp" alt="LinkedIn"><span>LinkedIn</span><span class="verified">✔️</span></a>
+<a href="https://www.youtube.com/sk7brussj" class="social-item" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" style="filter:brightness(0) invert(1)"><span>YouTube</span><span class="verified">✔️</span></a>
+<a href="https://www.tiktok.com/brussjj" class="social-item" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Ionicons_logo-tiktok.svg" alt="TikTok" style="filter:brightness(0) invert(1)"><span>TikTok</span><span class="verified">✔️</span></a>
+</div>
+<div class="contact-section">
+<h2>📞 FORMAS DE CONTACTO</h2>
+<div class="contact-grid">
+<div class="contact-card"><h3>📧 Correo electrónico</h3><li>brunopintosemanuel123@gmail.com</li></div>
+<div class="contact-card"><h3>📱 Teléfonos</h3><li>+54 9 342 123-4567</li><li>+54 9 342 789-0123</li></div>
+<div class="contact-card"><h3>📍 Ubicación</h3><li>Santa Fe, Argentina</li></div>
+<div class="contact-card"><h3>💬 WhatsApp</h3><li>+54 9 342 485-8829</li><li>Respuesta inmediata</li></div>
+</div>
+<div class="hours-section"><h3>🕒 Horario de Atención</h3><div class="hours-list"><div class="hour-item"><span>Lunes - Viernes</span><span>9:00 AM - 6:00 PM</span></div><div class="hour-item"><span>Sábados</span><span>10:00 AM - 2:00 PM</span></div><div class="hour-item"><span>Domingos</span><span>Cerrado</span></div></div></div>
+</div>
+<div class="footer"><p>© 2025 SPOTFAKETY - Todos los derechos reservados</p><p>Hecho con amor y mucha música</p></div>
+</div>
+<script>const p=document.getElementById('particles');for(let i=0;i<20;i++){const d=document.createElement('div');d.className='particle';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=Math.random()*6+'s';d.style.animationDuration=(Math.random()*4+4)+'s';p.appendChild(d)}</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

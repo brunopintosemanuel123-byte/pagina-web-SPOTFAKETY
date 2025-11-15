@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SPOTFAKEFY - Inicio</title>
+<link rel="icon" type="image/png" href="Spotify_logo.png" sizes="64x64"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<script>function searchSpotify(e){e.preventDefault();const q=document.getElementById('search-input').value.trim();if(q)window.open('https://open.spotify.com/search/'+encodeURIComponent(q),'_blank')}window.addEventListener('load',function(){const lastShown=localStorage.getItem('welcomeShown');const now=Date.now();if(!lastShown||now-lastShown>300000){const modal=document.createElement('div');modal.className='welcome-modal';modal.innerHTML='<div class="welcome-content"><h1>BIENVENIDO</h1><p>✨ Esta es mi página personal ✨</p><button class="welcome-btn" onclick="localStorage.setItem(\'welcomeShown\',Date.now());this.parentElement.parentElement.remove()">Empezar</button></div>';document.body.appendChild(modal)}});document.addEventListener('DOMContentLoaded',function(){const h=new Date().getHours();let g='🌙 Buenas noches';if(h>=6&&h<12)g='🌅 Buenos días';else if(h>=12&&h<18)g='☀️ Buenas tardes';document.querySelector('.hero h1').textContent=g;const p=['La música es el lenguaje del alma 🎵','Cada canción cuenta una historia 📖','Deja que la música te lleve ✨','Tu soundtrack personal te espera 🎧','Descubre nuevos ritmos hoy 🎶','La mejor playlist es la que creas tú 🎼'];document.querySelector('.hero p').textContent=p[Math.floor(Math.random()*p.length)];function createParticle(){const pt=document.createElement('div');pt.className='music-particle';pt.textContent=['🎵','🎶','🎼','♫','♪'][Math.floor(Math.random()*5)];pt.style.left=Math.random()*100+'%';pt.style.animationDuration=(Math.random()*3+4)+'s';pt.style.fontSize=(Math.random()*20+15)+'px';document.querySelector('.main').appendChild(pt);setTimeout(()=>pt.remove(),7000)}setInterval(createParticle,3000);const cards=document.querySelectorAll('.tarjeta'),body=document.body,originalBg='#000000';function getRandomColor(){const c=['#FF0080','#FF8C00','#40E0D0','#9B59B6','#E74C3C','#3498DB','#2ECC71','#F39C12','#E91E63','#00BCD4','#8BC34A','#FF5722','#9C27B0','#FFEB3B','#4A90A4','#D46A6A','#8B4789','#1E5F8C','#FF6B6B','#4ECDC4','#45B7D1','#FFA07A','#98D8C8','#F7DC6F','#BB8FCE'];return c[Math.floor(Math.random()*c.length)]}cards.forEach(card=>{card.addEventListener('mouseenter',function(){const rc=getRandomColor();body.style.transition='background-color 0.5s ease';body.style.backgroundColor=rc;const t=this.querySelector('.tarjeta-titulo');if(t){t.style.color=rc;t.style.textShadow=`0 0 20px ${rc}, 0 0 40px ${rc}`}});card.addEventListener('mouseleave',function(){body.style.backgroundColor=originalBg;const t=this.querySelector('.tarjeta-titulo');if(t){t.style.color='';t.style.textShadow=''}});card.addEventListener('click',function(e){if(!this.onclick)this.classList.toggle('zoomed')})})});let currentSlide=0,isGridView=false;function toggleView(){const c=document.querySelector('.cards-carousel'),pb=document.querySelector('.carousel-btn.prev'),nb=document.querySelector('.carousel-btn.next'),tb=document.querySelector('.view-toggle-btn');isGridView=!isGridView;if(isGridView){c.classList.add('grid-view');pb.style.display='none';nb.style.display='none';tb.innerHTML='⬚';tb.title='Vista carrusel'}else{c.classList.remove('grid-view');pb.style.display='flex';nb.style.display='flex';tb.innerHTML='☰';tb.title='Vista grilla'}}function scrollCarousel(d){if(isGridView)return;const c=document.querySelector('.cards-carousel'),cds=c.querySelectorAll('.tarjeta'),tc=cds.length;currentSlide+=d;if(currentSlide<0)currentSlide=tc-1;if(currentSlide>=tc)currentSlide=0;c.scrollTo({left:currentSlide*c.offsetWidth,behavior:'smooth'})}</script>
+<style>.music-particle{position:fixed;pointer-events:none;animation:floatUp linear forwards;opacity:0.4;z-index:1}@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0.6}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}.hero{background:linear-gradient(135deg,rgba(29,185,84,0.2) 0%,rgba(155,89,182,0.2) 100%);padding:40px 30px;border-radius:16px;margin-bottom:32px;position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(29,185,84,0.1) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.2);opacity:0.8}}.hero h1,.hero p{position:relative;z-index:2}.stats-banner{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}.stat-card{flex:1;min-width:150px;background:linear-gradient(135deg,rgba(29,185,84,0.15) 0%,rgba(0,0,0,0.3) 100%);padding:20px;border-radius:12px;border:1px solid rgba(29,185,84,0.2);transition:all 0.3s}.stat-card:hover{transform:translateY(-5px);border-color:#1db954;box-shadow:0 8px 20px rgba(29,185,84,0.3)}.stat-number{font-size:2rem;font-weight:900;color:#1db954;margin-bottom:4px}.stat-label{font-size:0.85rem;color:#b3b3b3;text-transform:uppercase;letter-spacing:1px}.recent-section{margin-top:32px}.recent-section h3{font-size:1.5rem;margin-bottom:16px;color:#fff}.recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}.recent-item{background:#181818;border-radius:8px;padding:16px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}.recent-item::before{content:'▶️';position:absolute;right:12px;bottom:12px;font-size:2rem;opacity:0;transform:translateY(10px);transition:all 0.3s}.recent-item:hover{background:#282828;transform:translateY(-4px)}.recent-item:hover::before{opacity:1;transform:translateY(0)}.recent-cover{width:100%;aspect-ratio:1;border-radius:6px;object-fit:cover;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,0.5)}.recent-title{font-size:0.9rem;font-weight:600;color:#fff;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recent-artist{font-size:0.8rem;color:#b3b3b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.welcome-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;animation:fadeIn 0.3s ease}.welcome-content{background:linear-gradient(135deg,#1db954 0%,#1ed760 100%);padding:60px 80px;border-radius:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:slideDown 0.5s ease;max-width:500px}.welcome-content h1{font-size:4rem;font-weight:900;color:#000;margin-bottom:20px;text-shadow:2px 2px 4px rgba(255,255,255,0.3)}.welcome-content p{font-size:1.3rem;color:#000;margin-bottom:30px;font-weight:600}.welcome-btn{background:#000;color:#1db954;border:none;padding:16px 48px;border-radius:30px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all 0.3s;text-transform:uppercase;letter-spacing:2px}.welcome-btn:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,0.4)}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideDown{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}</style>
+<script src="todo.js" defer></script>
+</head>
+<body>
+<div class="app-grid">
+<aside class="barra-lateral" id="main-sidebar" aria-label="Navegación principal">
+<header class="barra-lateral-header"><div class="brand">SPOTFAKETY</div></header>
+<nav class="main-nav" aria-label="Menú principal"><a href="inicio.html" class="nav-link active">Inicio</a><a href="lista-reproduccion.html" class="nav-link">Tus playlists</a><a href="https://open.spotify.com/search" class="nav-link" target="_blank" rel="noopener noreferrer">Explorar</a><a href="index.html" class="nav-link">Redes Sociales</a></nav>
+<section class="library"><h3 class="library-title">Reproducción rápida</h3><div class="quick-tracks">
+<div class="track-row" data-src="Cirugía - Dillom.mp3" data-img="cirugia.jpg"><img src="cirugia.jpg" alt="Cirugía" class="track-thumb"><div class="track-info"><div class="track-name">Cirugía</div><div class="track-artist-name">Dillom</div></div></div>
+<div class="track-row" data-src="Tear In My Heart - Twenty One Pilots.mp3" data-img="Tear in My Heart.jpg"><img src="Tear in My Heart.jpg" alt="Tear In My Heart" class="track-thumb"><div class="track-info"><div class="track-name">Tear In My Heart</div><div class="track-artist-name">Twenty One Pilots</div></div></div>
+<div class="track-row" data-src="01 algún día.mp3" data-img="algundia.jpg"><img src="algundia.jpg" alt="Algún día" class="track-thumb"><div class="track-info"><div class="track-name">Algún día</div><div class="track-artist-name">Ramma</div></div></div>
+</div></section>
+</aside>
+<main class="main" id="main-content">
+<header class="topbar"><form class="search" onsubmit="searchSpotify(event)"><input type="search" id="search-input" placeholder="Buscar artistas, canciones, podcasts..." aria-label="Buscar"/></form></header>
+<section class="hero"><h1>Buen día</h1><p>Reproduciendo recomendaciones para vos</p></section>
+<div class="stats-banner">
+<div class="stat-card"><div class="stat-number">47</div><div class="stat-label">🎵 Canciones hoy</div></div>
+<div class="stat-card"><div class="stat-number">3.2h</div><div class="stat-label">⏱️ Tiempo total</div></div>
+<div class="stat-card"><div class="stat-number">12</div><div class="stat-label">⭐ Playlists</div></div>
+<div class="stat-card"><div class="stat-number">156</div><div class="stat-label">💚 Favoritas</div></div>
+</div>
+<section class="recent-section"><h3>🕒 Escuchado recientemente</h3><div class="recent-grid">
+<div class="recent-item" onclick="document.querySelectorAll('.track-row')[0].click()"><img src="cirugia.jpg" alt="Cirugía" class="recent-cover"><div class="recent-title">Cirugía</div><div class="recent-artist">Dillom</div></div>
+<div class="recent-item" onclick="document.querySelectorAll('.track-row')[1].click()"><img src="Tear in My Heart.jpg" alt="Tear In My Heart" class="recent-cover"><div class="recent-title">Tear In My Heart</div><div class="recent-artist">Twenty One Pilots</div></div>
+<div class="recent-item" onclick="document.querySelectorAll('.track-row')[2].click()"><img src="algundia.jpg" alt="Algún día" class="recent-cover"><div class="recent-title">Algún día</div><div class="recent-artist">Ramma</div></div>
+<div class="recent-item"><img src="novedades.jpg" alt="Novedades" class="recent-cover"><div class="recent-title">Mix diario</div><div class="recent-artist">Para ti</div></div>
+</div></section>
+<section class="carousel-section"><div class="carousel-header"><h3>Playlists recomendadas</h3><div class="carousel-controls">
+<button class="view-toggle-btn" onclick="toggleView()" title="Cambiar vista">☰</button>
+<button class="carousel-btn prev" onclick="scrollCarousel(-1)">‹</button>
+<button class="carousel-btn next" onclick="scrollCarousel(1)">›</button>
+</div></div>
+<div class="cards-carousel">
+<article class="tarjeta" data-color="#8B4789"><img src="Justin_Bieber_2020.jpg" alt="Portada 1" class="cover"><h4 class="tarjeta-titulo">Playlist destacada</h4><p class="tarjeta-sub">Curada para vos</p></article>
+<article class="tarjeta" data-color="#4A90A4"><img src="novedades.jpg" alt="Portada 2" class="cover"><h4 class="tarjeta-titulo">Radar de Novedades</h4><p class="tarjeta-sub">Escucha las últimas canciones de artistas que sigues y sencillos elegidos para ti. Se actualiza los viernes.</p></article>
+<article class="tarjeta" data-color="#D46A6A" onclick="window.open('https://open.spotify.com/playlist/37i9dQZEVXbMMy2roB9myp','_blank')" style="cursor:pointer"><img src="region_ar_default.jpg" alt="Portada 3" class="cover"><h4 class="tarjeta-titulo">Top 50 Argentina</h4><p class="tarjeta-sub">Lo más escuchado</p></article>
+<article class="tarjeta" data-color="#1E5F8C"><img src="ab67706c0000da84b153a935fb9526d6c37bedfd.jpg" alt="portadaa" class="cover"><h4 class="tarjeta-titulo">Tus Me Gusta</h4><p class="tarjeta-sub">Música para concentrarte</p></article>
+</div></section>
+</main>
+<aside class="barra-derecha" aria-label="Reproduciendo ahora"><h3>Reproduciendo ahora</h3><div class="now-playing"><img src="algundia.jpg" alt="Portada" class="now-playing-cover"><div class="now-playing-info"><h2 class="now-playing-title">Algún día</h2><p class="now-playing-artist">Ramma</p></div></div></aside>
+<footer class="reproductor" role="region" aria-label="Reproductor">
+<div class="reproductor-izquierda"><img src="algundia.jpg" alt="Mini portada" class="mini-cover"><div class="track-meta"><div class="track-title">Algún día</div><div class="track-artist">Ramma</div></div></div>
+<div class="reproductor-centro"><div class="controls">
+<button class="control prev" aria-label="Anterior">⏮</button>
+<button class="control play" aria-label="Play/Pause">⏯</button>
+<button class="control next" aria-label="Siguiente">⏭</button>
+</div><div class="progress">
+<span class="time current-time">0:00</span>
+<input type="range" min="0" max="100" value="0" step="1" class="progress-bar" aria-label="Progreso">
+<span class="time total-time">0:00</span>
+</div></div>
+<div class="player-right">
+<span class="volume-icon">🔊</span>
+<input type="range" min="0" max="100" value="100" step="1" class="volume-bar" aria-label="Volumen">
+</div>
+</footer>
+<div class="firma-suyai">SUYAI</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
